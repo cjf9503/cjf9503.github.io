@@ -1,0 +1,137 @@
+/* 貓咪彩蛋專屬場景 */
+body {
+  --scene: url("../img/貓背景.png");
+  --white-hair: #ba8b5e;
+}
+/* 貓毛垂直位置由 ../js/game-cat.js 的 hairRootYRatio 控制。 */
+body[data-game-role="cat"]:has(.game-layout.is-playing) .game-header .info-box {
+  border: 0;
+}
+.game-layout {
+  position: relative;
+  overflow: visible;
+}
+.pet-hand[hidden],
+.pet-win[hidden] {
+  display: none;
+}
+.pet-hand {
+  position: absolute;
+  z-index: 6;
+  /* 調整 top 可微調摸貓手的垂直位置。 */
+  top: 36%;
+  right: -3%;
+  width: 45%;
+  height: 38vh;
+  object-fit: contain;
+  object-position: left center;
+  opacity: 0;
+  pointer-events: none;
+}
+.game-layout.is-petting .pet-hand {
+  animation:
+    pet-hand-enter 0.42s ease-out both,
+    pet-hand-caress 0.48s ease-in-out 0.42s infinite alternate;
+}
+.game-layout.is-retracting .pet-hand {
+  animation: pet-hand-retract 0.35s ease-in forwards;
+}
+/* 貓咪通關畫面的背景暗色遮罩。 */
+.pet-win {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(15, 10, 7, 0);
+}
+.pet-win-content {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  width: min(100%, 480px);
+  padding: 36px 24px;
+  border: 4px double var(--gold);
+  background: #f7e9cc;
+  color: #692f32;
+  text-align: center;
+}
+.pet-win-content h2 {
+  margin: 0;
+  color: #692f32;
+  font-size: clamp(25px, 4vw, 38px);
+  letter-spacing: 4px;
+}
+.pet-win-content p {
+  margin: 0;
+}
+/* 彩蛋結束字卡：在此調整字卡背景、文字與按鈕互動樣式。 */
+.pet-win-content .result-links a,
+.pet-win-content .home-button {
+  padding: 10px 22px;
+  border: 0;
+  color: #692f32;
+  font-size: 20px;
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+.pet-win-content .result-links .home-button {
+  padding: 9px 6px;
+  text-align: center;
+}
+.pet-win-content .result-links a:hover,
+.pet-win-content .home-button:hover {
+  color: #fff4d9;
+  background: #ead7ae;
+  transform: translateY(-2px);
+}
+.pet-win-content .result-links {
+  margin-top: 0;
+}
+/* 彩蛋失敗字卡沿用同一組底色與字色，避免兩種結束畫面不一致。 */
+.result-screen.is-loss .result-content {
+  background: #e8d8b5;
+  color: #692f32;
+}
+.result-screen.is-loss .result-content h2,
+.result-screen.is-loss .result-content .loss-actions a,
+.result-screen.is-loss .result-content .loss-actions button {
+  color: #692f32;
+}
+.result-screen.is-loss .result-content .loss-actions a:hover,
+.result-screen.is-loss .result-content .loss-actions button:hover {
+  color: #692f32;
+  transform: translateY(-2px);
+}
+@keyframes pet-hand-enter {
+  from {
+    opacity: 0;
+    transform: translateX(112%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes pet-hand-caress {
+  from {
+    transform: translateX(-0.8%) rotate(0);
+  }
+  to {
+    transform: translateX(0.8%) rotate(-0.35deg);
+  }
+}
+@keyframes pet-hand-retract {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(112%);
+  }
+}

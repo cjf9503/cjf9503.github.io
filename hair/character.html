@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="./img/貓.png" />
+
+    <title>選擇角色｜拔頭髮</title>
+
+    <link rel="stylesheet" href="./css/character.css" />
+    <link rel="stylesheet" href="./css/fonts.css" />
+  </head>
+
+  <body data-background-music="./mp3/選角色音樂.mp3" data-background-volume="0.55">
+    <div class="character-container">
+      <!-- 返回首頁 -->
+      <a href="./index.html" class="back-button"> ← 返回首頁 </a>
+
+      <!-- 標題 -->
+      <header class="character-header">
+        <h1>選擇你的角色</h1>
+        <p>SELECT YOUR CHARACTER</p>
+      </header>
+
+      <!-- Carousel 輪播區域 -->
+      <main class="carousel-container">
+        <!-- 左側按鈕 -->
+        <button class="carousel-arrow prev" id="prevButton">&#10094;</button>
+
+        <!-- 角色圖片 -->
+        <div class="carousel-window">
+          <div class="carousel-track" id="carouselTrack">
+            <!-- 上班族 -->
+            <div
+              class="character-card"
+              data-character="worker"
+              data-link="./game-intro.html?role=worker"
+            >
+              <img src="./img/上班族.png" alt="上班族" />
+
+              <h2>上班族</h2>
+            </div>
+
+            <!-- 大學生 -->
+            <div
+              class="character-card"
+              data-character="student"
+              data-link="./game-intro.html?role=student"
+            >
+              <img src="./img/大學生.png" alt="大學生" />
+
+              <h2>大學生</h2>
+            </div>
+
+            <!-- 流浪漢 -->
+            <div
+              class="character-card"
+              data-character="homeless"
+              data-link="./game-intro.html?role=homeless"
+            >
+              <img src="./img/流浪漢.png" alt="流浪漢" />
+
+              <h2>流浪漢</h2>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側按鈕 -->
+        <button class="carousel-arrow next" id="nextButton">&#10095;</button>
+      </main>
+
+      <!-- 角色選擇提示 -->
+      <section class="character-footer">
+        <p id="characterHint">目前選擇：上班族</p>
+
+        <button id="selectButton">選擇角色</button>
+
+        <p class="keyboard-hint">使用 ← → 切換角色，按下 SPACE 選擇</p>
+      </section>
+    </div>
+
+    <script src="./js/background-music.js"></script>
+    <script src="./js/character.js"></script>
+  </body>
+</html>

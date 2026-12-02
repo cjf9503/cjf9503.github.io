@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="./img/貓.png" />
+    <title>遊戲排行榜</title>
+    <link rel="stylesheet" href="./css/leaderboard.css" />
+    <link rel="stylesheet" href="./css/fonts.css" />
+  </head>
+  <body
+    data-background-music="./mp3/排行榜音樂.mp3"
+    data-background-volume="0.3"
+  >
+    <main class="leaderboard-page">
+      <header class="leaderboard-header">
+        <a class="back-link" href="./index.html">← 回首頁</a>
+        <h1>遊戲排行榜</h1>
+        <p>各角色分開排名，秒數越少名次越高</p>
+      </header>
+      <img
+        class="leaderboard-decoration"
+        src="./img/deco.png"
+        alt=""
+        aria-hidden="true"
+      />
+      <div class="leaderboard-roles">
+        <section class="role-ranking" data-character="上班族角色">
+          <h2>上班族</h2>
+          <p class="ranking-status" aria-live="polite"></p>
+          <ol class="ranking-list" hidden></ol>
+        </section>
+        <section class="role-ranking" data-character="大學生角色">
+          <h2>大學生</h2>
+          <p class="ranking-status" aria-live="polite"></p>
+          <ol class="ranking-list" hidden></ol>
+        </section>
+        <section class="role-ranking" data-character="流浪漢角色">
+          <h2>流浪漢</h2>
+          <p class="ranking-status" aria-live="polite"></p>
+          <ol class="ranking-list" hidden></ol>
+        </section>
+      </div>
+    </main>
+    <script src="./js/leaderboard.js"></script>
+    <script src="./js/background-music.js"></script>
+  </body>
+</html>

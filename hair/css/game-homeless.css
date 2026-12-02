@@ -1,0 +1,13 @@
+/* 流浪漢場景背景 */
+body {
+  --scene: url("../img/流浪漢背景.png");
+  --white-hair: #eee9dc;
+  /* 對照 img/流浪漢.png 的灰髮色；調整此色可修改本關黑髮。 */
+  --black-hair: #acacac;
+  --black-hair-edge: #180f13;
+}
+
+.grab-hand {
+  /* 翻轉手勢 180°，讓指尖朝上。 */
+  transform: translate(-50%, -50%) rotate(90deg);
+}

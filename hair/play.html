@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="./img/貓.png" />
+    <title>遊戲開始｜快來拔白頭髮</title>
+    <link rel="stylesheet" href="css/character.css" />
+    <link rel="stylesheet" href="css/fonts.css" />
+  </head>
+  <body class="character-page">
+    <main class="character-container">
+      <h1>遊戲開始</h1>
+      <p>本次遊戲角色</p>
+      <section id="selected-characters" class="character-list" aria-live="polite"></section>
+      <a class="start-button" href="./game.html">返回選擇角色</a>
+    </main>
+    <script>
+      // 從角色選擇頁讀取選擇結果並顯示角色。
+      const chosenCharacters = JSON.parse(localStorage.getItem("selectedCharacters") || "[]");
+      const selectedCharactersView = document.querySelector("#selected-characters");
+
+      if (!chosenCharacters.length) {
+        window.location.replace("./game.html");
+      } else {
+        chosenCharacters.forEach((character) => {
+          const card = document.createElement("article");
+          card.className = "character-card is-selected";
+          const image = document.createElement("img");
+          image.src = character.image;
+          image.alt = `${character.name}角色`;
+          const name = document.createElement("span");
+          name.textContent = character.name;
+          card.append(image, name);
+          selectedCharactersView.append(card);
+        });
+      }
+    </script>
+  </body>
+</html>

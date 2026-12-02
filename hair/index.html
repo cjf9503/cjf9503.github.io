@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="./img/貓.png" />
+    <title>快來拔白頭髮</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/fonts.css" />
+  </head>
+  <body
+    data-background-music="./mp3/首頁用音樂.mp3"
+    data-background-volume="0.22"
+  >
+    <audio
+      id="homepageBackgroundMusic"
+      src="./mp3/首頁用音樂.mp3"
+      autoplay
+      loop
+      preload="auto"
+      playsinline
+      hidden
+      aria-hidden="true"
+    ></audio>
+    <!-- 網頁主要容器 -->
+    <div class="container">
+      <!-- 中央遊戲開始區 -->
+      <main class="main-content">
+        <!-- 遊戲標題 -->
+        <div class="game-title">
+          <h1 id="homeTitle" aria-label="我昨天起床發現我長了5根白頭髮">
+            我昨天起床發現我長了5根白頭髮
+          </h1>
+          <p id="homeSubtitle">What do u mean theres white hairs on my head?</p>
+          <div class="home-decoration" aria-hidden="true"></div>
+        </div>
+
+        <!-- 開始遊戲按鈕 -->
+        <a href="./character.html" class="start-button"> 開始遊戲 </a>
+        <nav class="home-secondary-actions" aria-label="更多頁面">
+          <a
+            class="home-secondary-button"
+            href="./leaderboard.html"
+            data-slide-image="./img/首頁排行榜按鈕.png"
+            >排行榜</a
+          >
+          <a
+            class="home-secondary-button"
+            href="./gallery.html"
+            data-slide-image="./img/首頁遊戲圖片按鈕.png"
+            data-slide-offset-y="90"
+            >遊戲圖片</a
+          >
+        </nav>
+      </main>
+
+      <a
+        class="easter-egg-button"
+        href="./game-intro.html?role=cat"
+        aria-label="進入彩蛋"
+      >
+        <img src="./img/貓.png" alt="彩蛋" />
+      </a>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="./js/background-music.js"></script>
+    <script src="./js/home-title-scatter.js"></script>
+    <script src="./js/main.js"></script>
+  </body>
+</html>

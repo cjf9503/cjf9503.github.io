@@ -1,0 +1,1217 @@
+:root {
+  --paper: #f3e9d2;
+  --ink: #302419;
+  --wine: #692f32;
+  --gold: #ad8747;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+body {
+  width: 100%;
+  height: 100vh;
+  min-height: 0;
+  margin: 0;
+  padding: 12px;
+  overflow: hidden;
+  color: var(--paper);
+  font-family:
+    "QIJIC", "康熙字典體", "Kangxi Dictionary", "Noto Serif TC", serif;
+  background-color: #33251c;
+  /* 背景暗色遮罩：調整漸層透明度可控制背景明暗。 */
+  background-image:
+    linear-gradient(rgba(33, 22, 15, 0.16), rgba(33, 22, 15, 0.28)),
+    url("../img/Background.png");
+  background-position: center;
+  background-size: 100% 100%;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+body[data-game-role] {
+  background-image: url("../img/Background.png");
+}
+.game-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: auto;
+  padding: 8px clamp(12px, 2vw, 24px);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.game-header {
+  position: relative;
+  flex: 0 0 70px;
+  min-height: 70px;
+  padding: 2px 180px 8px;
+  text-align: center;
+  border-bottom: 0;
+}
+.game-header h1 {
+  margin: 0 0 4px;
+  font-size: clamp(28px, 3vw, 42px);
+  letter-spacing: 0.16em;
+}
+body[data-scalp-role] .game-header h1 {
+  position: absolute;
+  top: 44px;
+  left: 50%;
+  margin: 0;
+  font-size: 18px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.game-header p {
+  margin: 0;
+  color: #ddc492;
+  font-size: 11px;
+  letter-spacing: 5px;
+}
+.back-button {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  padding: 8px 12px;
+  color: var(--paper);
+  border: 0;
+  text-decoration: none;
+  background: transparent;
+}
+.back-button:hover {
+  background: transparent;
+}
+.game-layout {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: minmax(0, 2fr) minmax(230px, 0.9fr);
+  align-items: stretch;
+  gap: 20px;
+  padding-top: 0;
+}
+.play-panel {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+}
+.game-info {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.game-header .game-info {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: max-content;
+  flex-direction: row;
+  transform: translateX(-50%);
+}
+.info-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid var(--gold);
+  background: rgba(243, 233, 210, 0.1);
+}
+.info-box strong {
+  min-width: 28px;
+  color: #f0cf83;
+  font-size: 23px;
+  text-align: center;
+}
+.game-header .info-box {
+  color: var(--ink);
+  border-color: #d6c8a8;
+  background: #fff;
+}
+.game-header .info-box strong {
+  color: var(--wine);
+}
+.game-instruction {
+  margin: 10px 0;
+  color: #ead7ae;
+  text-align: center;
+  letter-spacing: 2px;
+}
+/* 遊戲場景暗色遮罩：調整漸層透明度可控制場景背景明暗。 */
+.game-area {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border: 8px ridge #795c35;
+  background:
+    linear-gradient(rgba(31, 23, 17, 0.08), rgba(31, 23, 17, 0.16)),
+    var(--scene, url("../img/Background.png")) center / cover no-repeat;
+  user-select: none;
+}
+/* 遊戲進行時套用的場景暗色遮罩。 */
+.game-area.is-playing {
+  cursor: none;
+  background:
+    linear-gradient(rgba(20, 12, 8, 0.2), rgba(20, 12, 8, 0.2)),
+    var(--scene, url("../img/Background.png")) center / 100% 100% no-repeat;
+}
+.game-layout.is-playing .game-instruction {
+  display: none;
+}
+.game-area.is-playing .game-message,
+.game-area.is-playing .game-feedback {
+  display: none !important;
+}
+/* 開始訊息遮罩：讓訊息浮在暗化後的遊戲背景上。 */
+.game-message {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px;
+  text-align: center;
+  background: rgba(37, 25, 18, 0.72);
+}
+.game-message[hidden] {
+  display: none !important;
+}
+body[data-game-role] .game-message {
+  background: transparent;
+}
+body[data-game-role] .game-message h2,
+body[data-game-role] .game-message p {
+  color: #692f32;
+}
+body[data-game-role] .game-message button {
+  color: #692f32;
+  border-color: #692f32;
+}
+body[data-game-role] #gameMessage.is-replay-ready #startButton {
+  background: #692f32;
+  color: var(--paper);
+}
+.game-message h2,
+.result-content h2 {
+  margin: 0;
+  color: #f2d493;
+  font-size: 30px;
+  letter-spacing: 5px;
+}
+.game-message p {
+  margin: 0;
+  line-height: 1.7;
+}
+.game-message button,
+.result-content button,
+.record-entry button {
+  padding: 12px 30px;
+  border: 2px solid var(--gold);
+  background: transparent;
+  color: var(--paper);
+  font: inherit;
+  font-size: 18px;
+  letter-spacing: 3px;
+  cursor: pointer;
+}
+.game-message button:hover,
+.result-content button:hover,
+.record-entry button:hover {
+  background: transparent;
+}
+.hair-strand {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  width: var(--strand-length);
+  height: var(--strand-thickness);
+  border: 0;
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(
+    90deg,
+    var(--black-hair-edge, #211710),
+    var(--black-hair, #594632) 48%,
+    var(--black-hair-edge, #211710)
+  );
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  transform: rotate(var(--strand-angle));
+  transform-origin: center;
+}
+.hair-strand.black-hair {
+  color: var(--black-hair, #443323);
+}
+.hair-strand.white-hair {
+  color: var(--white-hair, #eee9dc);
+  background: linear-gradient(
+    90deg,
+    var(--white-hair, #eee9dc),
+    #fff9e9 48%,
+    var(--white-hair, #eee9dc)
+  );
+  box-shadow: 0 0 2px rgba(255, 255, 255, 0.5);
+}
+.hair-strand.is-curved {
+  height: 12px;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.hair-strand.is-curly {
+  height: 20px;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.curly-strand {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.hair-strand.is-mirrored .curly-strand {
+  transform: scaleX(-1);
+  transform-origin: center;
+}
+.curly-strand path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.hair-strand.is-near {
+  /* 選取/hover 到髮絲時的金黃色提示色；調整 #ffdf69 可修改高亮色。 */
+  outline: 0;
+  filter: drop-shadow(0 0 4px #ffdf69)
+    drop-shadow(0 0 8px rgba(255, 208, 58, 0.95));
+}
+.hair-strand.is-near.is-curved {
+  filter: none;
+}
+.hair-strand.is-near.is-curved .curly-strand {
+  filter: drop-shadow(0 0 3px #ffe36e)
+    drop-shadow(0 0 8px rgba(255, 205, 48, 0.95));
+}
+.hair-strand.is-near.is-curved .curly-strand path {
+  stroke: #ffe36e;
+  stroke-width: 3.2;
+  filter: drop-shadow(0 0 3px #ffe36e)
+    drop-shadow(0 0 7px rgba(255, 205, 48, 0.95));
+}
+.hair-strand.is-wave:not(.is-caught) {
+  animation: hair-wave 0.55s ease-in-out var(--wave-delay, 0s) both;
+}
+.hair-strand.is-wave-down:not(.is-caught) {
+  animation: hair-wave-down 6s cubic-bezier(0.4, 0, 0.2, 1)
+    var(--wave-delay, 0s) both;
+}
+.hair-strand.is-breeze:not(.is-caught) {
+  animation: rice-field-sway 3s cubic-bezier(0.42, 0, 0.58, 1)
+    var(--wave-delay, 0s) both;
+}
+.hair-strand.is-rooted {
+  transform-origin: left center;
+}
+.hair-strand.is-rooted-end {
+  transform-origin: right center;
+}
+.grab-hand {
+  position: absolute;
+  z-index: 3;
+  width: 36%;
+  aspect-ratio: 736 / 490;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+}
+.grab-hand[hidden] {
+  display: none;
+}
+.grab-hand-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  /* 讓遮罩覆蓋到素材最右側的平切端；旋轉後這一端位於手臂上方。 */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 88%,
+    rgba(0, 0, 0, 0.72) 95%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 88%,
+    rgba(0, 0, 0, 0.72) 95%,
+    transparent 100%
+  );
+  user-select: none;
+}
+.game-area.is-clawing .grab-hand {
+  animation: claw-drop 0.4s ease-in-out;
+}
+.hair-strand.is-caught {
+  z-index: 3;
+  filter: drop-shadow(0 0 8px rgba(255, 228, 158, 0.95));
+  animation: hair-caught 0.38s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+@keyframes claw-drop {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  45% {
+    translate: 0 22px;
+  }
+  70% {
+    translate: 0 8px;
+  }
+}
+@keyframes hair-caught {
+  0% {
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1;
+    opacity: 1;
+  }
+  15% {
+    translate: 0 -32px;
+    rotate: -14deg;
+    scale: 1.18;
+  }
+  35% {
+    translate: 0 12px;
+    rotate: 16deg;
+    scale: 0.88;
+  }
+  55% {
+    translate: 0 -24px;
+    rotate: -12deg;
+    scale: 1.12;
+  }
+  75% {
+    translate: 0 8px;
+    rotate: 10deg;
+    scale: 0.75;
+  }
+  100% {
+    translate: 0 -50px;
+    rotate: 20deg;
+    scale: 0.12;
+    opacity: 0;
+  }
+}
+@keyframes hair-touch {
+  from {
+    translate: -7px 0;
+    rotate: -2deg;
+  }
+  to {
+    translate: 7px 0;
+    rotate: 2deg;
+  }
+}
+@keyframes rice-field-sway {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  20% {
+    translate: -5px 0;
+    rotate: -1.8deg;
+  }
+  42% {
+    translate: 8px 0;
+    rotate: 2.6deg;
+  }
+  64% {
+    translate: -7px 0;
+    rotate: -2.2deg;
+  }
+  82% {
+    translate: 4px 0;
+    rotate: 1.2deg;
+  }
+}
+@keyframes hair-wave {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  18% {
+    translate: -11px 0;
+    rotate: -3deg;
+  }
+  36% {
+    translate: 11px 0;
+    rotate: 3deg;
+  }
+  54% {
+    translate: -8px 0;
+    rotate: -2deg;
+  }
+  72% {
+    translate: 6px 0;
+    rotate: 2deg;
+  }
+  90% {
+    translate: -2px 0;
+    rotate: -1deg;
+  }
+}
+@keyframes hair-wave-down {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  12% {
+    translate: 0 0;
+    rotate: -1.2deg;
+  }
+  24% {
+    translate: 0 0;
+    rotate: 4.5deg;
+  }
+  38% {
+    translate: 0 0;
+    rotate: 3.2deg;
+  }
+  50% {
+    translate: 0 0;
+    rotate: -1.2deg;
+  }
+  68% {
+    translate: 0 0;
+    rotate: 0.5deg;
+  }
+  84% {
+    translate: 0 0;
+    rotate: 0.5deg;
+  }
+}
+.game-feedback {
+  position: absolute;
+  z-index: 3;
+  top: 10px;
+  left: 50%;
+  margin: 0;
+  padding: 5px 12px;
+  color: #302419;
+  background: transparent;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.game-controls {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex: 0 0 31vh;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: 0;
+  margin-top: -8vh;
+  padding: 8px 24px;
+  border: 0;
+  background: transparent;
+}
+.game-controls[hidden] {
+  display: none !important;
+}
+.joystick-display {
+  width: min(34vh, 36vw);
+  height: 29vh;
+}
+.joystick-display img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.game-controls p {
+  margin: 0;
+  color: #ead7ae;
+  line-height: 1.6;
+  letter-spacing: 2px;
+  text-align: center;
+}
+.confirm-control {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: 14px;
+  color: #ead7ae;
+  line-height: 1.5;
+  text-align: center;
+}
+.confirm-control img {
+  width: min(36vh, 38vw);
+  height: 22vh;
+  object-fit: contain;
+  transform: translateY(4vh);
+}
+.character-window {
+  position: sticky;
+  top: 12px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  border: 3px double var(--gold);
+  background: rgba(44, 31, 22, 0.92);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+.character-window h2 {
+  align-self: stretch;
+  margin: 0;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--gold);
+  color: #f2d493;
+  font-size: 18px;
+  letter-spacing: 4px;
+  text-align: center;
+}
+.character-window img {
+  display: block;
+  width: 100%;
+  height: min(47vh, 430px);
+  padding: 8px;
+  object-fit: contain;
+  background: rgba(12, 9, 7, 0.35);
+}
+/* 結算畫面的背景暗色遮罩。 */
+.result-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 10px;
+  background: rgba(15, 10, 7, 0);
+}
+
+.result-screen.is-visible {
+  display: flex;
+}
+.result-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(4px, 0.8vh, 9px);
+  width: min(100%, 500px);
+  height: calc(100vh - 20px);
+  max-height: none;
+  overflow: hidden;
+  padding: clamp(12px, 2vh, 22px) 22px;
+  border: 4px double var(--gold);
+  background: #38271d;
+  text-align: center;
+}
+.result-screen.is-loss .result-content {
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  height: auto;
+  max-height: none;
+  justify-content: center;
+  /* 調整此間距可改變失敗標題與下方操作按鈕的距離。 */
+  gap: clamp(8px, 1.8vh, 14px);
+  overflow: visible;
+  padding: 20px 24px;
+  border: 1px solid rgba(173, 135, 71, 0.9);
+  background: #fff3d69f;
+  box-shadow: 0 8px 24px rgba(48, 36, 25, 0.18);
+  color: #302419;
+  text-align: center;
+}
+.result-screen.is-loss .result-content h2 {
+  margin: 0;
+  color: var(--wine);
+  text-align: center;
+}
+.result-screen.is-loss .loss-actions {
+  justify-content: center;
+  gap: 18px;
+  margin: 0;
+}
+.result-screen.is-loss .loss-actions a,
+.result-screen.is-loss .loss-actions button {
+  display: inline-flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 65px;
+  padding: 12px 8px;
+  border: 0;
+  color: var(--wine);
+  background: transparent;
+  font: inherit;
+  font-size: clamp(15px, 3.2vw, 22px);
+  letter-spacing: clamp(1px, 0.8vw, 5px);
+  text-decoration: none;
+  white-space: normal;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+.result-screen.is-loss .loss-actions a:hover,
+.result-screen.is-loss .loss-actions button:hover {
+  color: #fff4d9;
+  background: transparent;
+  transform: translateY(-3px);
+}
+.result-content > p {
+  margin: 0;
+  line-height: 1.35;
+}
+.result-content strong {
+  color: #f2d493;
+  font-size: clamp(36px, 6vh, 54px);
+}
+.result-content a {
+  color: var(--paper);
+}
+.record-form {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 5px;
+  width: min(100%, 390px);
+  margin-top: 2px;
+  text-align: left;
+}
+.record-form label {
+  color: #ead7ae;
+}
+.record-entry {
+  display: flex;
+  gap: 8px;
+}
+.record-entry input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 9px;
+  border: 1px solid var(--gold);
+  background: #f3e9d2;
+  color: #302419;
+  font: inherit;
+}
+.record-entry button {
+  padding: 6px 12px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.record-entry button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.record-status {
+  min-height: 1.3em;
+  margin: 0;
+  color: #ead7ae;
+  font-size: 13px;
+}
+.leaderboard {
+  flex: 0 1 auto;
+  width: 100%;
+  max-width: 420px;
+  min-height: 0;
+  padding-top: 5px;
+  border-top: 1px solid var(--gold);
+  text-align: left;
+}
+.leaderboard h3 {
+  margin: 0 0 7px;
+  color: #f2d493;
+  letter-spacing: 3px;
+  text-align: center;
+}
+.leaderboard ol {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 160px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.leaderboard li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border: 1px solid rgba(173, 135, 71, 0.45);
+  background: rgba(243, 233, 210, 0.06);
+}
+.leaderboard-rank,
+.leaderboard-time {
+  color: #f2d493;
+}
+.leaderboard-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.leaderboard-role {
+  color: #d6c29a;
+  font-size: 12px;
+}
+.leaderboard-time {
+  font-size: 14px !important;
+}
+.result-content .home-button {
+  padding: 8px 20px;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--paper);
+  text-decoration: none;
+}
+.result-content .home-button:hover {
+  background: transparent;
+}
+.result-links {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 4px;
+}
+.result-links a {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 9px 6px;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--paper);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.result-links button {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 9px 6px;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--paper);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#lossActions[hidden] {
+  display: none !important;
+}
+.complete-only[hidden] {
+  display: none !important;
+}
+.result-links .home-button {
+  padding: 9px 6px;
+  text-align: center;
+}
+.result-links a:hover {
+  background: transparent;
+}
+@media (max-height: 720px) {
+  .result-content {
+    gap: 4px;
+    padding: 10px 18px;
+  }
+  .result-content h2 {
+    font-size: 22px;
+  }
+  .result-content strong {
+    font-size: 36px;
+  }
+  .leaderboard ol {
+    max-height: 12vh;
+  }
+  .result-links {
+    margin-top: 0;
+  }
+  .result-links a {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+}
+@media (max-width: 760px) {
+  body {
+    padding: 10px;
+  }
+  .game-container {
+    padding: 8px;
+  }
+  .game-header {
+    flex-basis: 86px;
+    min-height: 86px;
+    padding: 42px 4px 8px;
+  }
+  .back-button {
+    top: 0;
+    font-size: 13px;
+  }
+  .game-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(112px, 0.36fr);
+    gap: 10px;
+  }
+  .game-info {
+    gap: 6px;
+  }
+  .info-box {
+    gap: 4px;
+    padding: 6px;
+    font-size: 12px;
+  }
+  .game-instruction {
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+  .game-area {
+    min-height: 0;
+    border-width: 5px;
+  }
+  .game-controls {
+    display: grid;
+    flex: 0 0 28vh;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr auto;
+    gap: 4px;
+    min-height: 0;
+    margin-top: -7vh;
+    padding: 8px;
+    font-size: 12px;
+  }
+  .joystick-display {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+    width: 100%;
+    height: 25vh;
+  }
+  .joystick-display img {
+    object-fit: contain;
+  }
+  .game-controls > p {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .confirm-control {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    margin-left: 0;
+  }
+  .confirm-control img {
+    width: 100%;
+    height: 18vh;
+  }
+  .character-window img {
+    height: 28vh;
+  }
+  .character-window h2 {
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+}
+@media (max-width: 480px) {
+  .game-layout {
+    grid-template-columns: minmax(0, 1fr) 98px;
+    gap: 7px;
+  }
+  .info-box {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .character-window img {
+    height: 22vh;
+  }
+}
+body[data-game-role] .game-layout {
+  /* 遊戲框與本局角色整體下移距離 可同時移動兩者。 */
+  --game-panels-offset-y: 36px;
+  /* 本局角色框大小：調整右欄比例可放大或縮小角色框，也會連動遊戲框寬度。 */
+  grid-template-columns: minmax(0, 3.2fr) minmax(100px, 0.5fr);
+  /* 欄間距：縮小可拉近遊戲框與角色卡。 */
+  column-gap: clamp(2px, 1vw, 2px);
+}
+/* 標頭保留高度：縮小可讓遊戲框靠近上方分數與計時資訊。 */
+body[data-game-role] .game-header {
+  flex-basis: 58px; /* 標頭預留高度，縮小可拉近遊戲框與上方資訊。 */
+  min-height: 58px; /* 與 flex-basis 一致，避免標頭被撐高。 */
+}
+/* 分數與計時資訊位置：調整 top 可上下移動資訊列；目前較原位置下移 4px。 */
+body[data-game-role] .game-header .game-info {
+  top: 36px;
+}
+body[data-game-role] .back-button,
+body[data-game-role] .back-button:hover {
+  color: #692f32;
+}
+/* 遊戲框大小：外距控制遊戲框寬高，欄寬比例控制其寬度；角色框底部同步對齊。 */
+body[data-game-role] .game-area {
+  /* 遊戲框整體大小：調整四側外距；外距越大，遊戲框越小。 */
+  margin-block-start: calc(
+    clamp(10px, 1.2vh, 12px) + var(--game-panels-offset-y)
+  );
+  margin-block-end: calc(
+    clamp(110px, 16vh, 132px) - var(--game-panels-offset-y)
+  );
+  margin-inline-start: clamp(72px, 10vw, 120px);
+  margin-inline-end: clamp(12px, 2.4vw, 28px);
+  /* 框線厚度：調整遊戲區外框粗細。 */
+  border-width: 8px;
+}
+body[data-game-role] .character-window {
+  position: static;
+  top: auto;
+  align-self: end;
+  /* 本局角色框底部位置：與遊戲框使用相同外距，維持底部對齊。 */
+  margin-bottom: calc(clamp(110px, 16vh, 132px) - var(--game-panels-offset-y));
+  /* 本局角色框大小：調整百分比可縮放整個角色框。 */
+  width: 86%;
+  background: transparent;
+  box-shadow: none;
+}
+body[data-game-role] .character-window h2 {
+  color: var(--wine);
+}
+body[data-game-role] .game-header .info-box {
+  background: transparent;
+}
+body[data-game-role] .character-window img {
+  /* 本局角色圖片大小：調整高度可放大或縮小角色圖。 */
+  height: min(22vh, 180px);
+  padding: 1px;
+  transform: none;
+  background: transparent;
+}
+@media (max-width: 760px) {
+  body[data-game-role] .game-layout {
+    grid-template-columns: minmax(0, 3fr) minmax(128px, 0.8fr);
+  }
+  body[data-game-role] .character-window img {
+    height: 15vh;
+    transform: none;
+  }
+}
+@media (max-width: 480px) {
+  body[data-game-role] .game-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(96px, 0.34fr);
+  }
+  body[data-game-role] .game-area {
+    margin-inline-start: clamp(56px, 12vw, 68px);
+    margin-inline-end: clamp(8px, 2vw, 16px);
+  }
+  body[data-game-role] .character-window {
+    width: 90%;
+  }
+  body[data-game-role] .character-window img {
+    height: 14vh;
+    transform: none;
+  }
+}
+/* Per-role photoreal scalp background slots, with CSS scalp texture as a graceful fallback. */
+body[data-scalp-role="cat"] {
+  --scalp-photo: url("../img/貓頭皮.png");
+}
+body[data-game-role="worker"] {
+  --scalp-photo: url("../img/上班族頭皮.png");
+}
+body[data-game-role="student"] {
+  --scalp-photo: url("../img/大學生_拔毛.png");
+}
+body[data-game-role="homeless"] {
+  --scalp-photo: url("../img/流浪漢＿鬍子.png");
+}
+body[data-game-role] .game-area,
+body[data-game-role] .game-area.is-playing,
+body[data-scalp-role] .game-area,
+body[data-scalp-role] .game-area.is-playing {
+  /* 背景底色：背景圖片與漸層未顯示時的半透明淺褐色基底。 */
+  background-image:
+    /* 第 1 層：依角色切換的頭皮照片。 */
+    var(--scalp-photo),
+    /* 第 2 層：左上方柔和的淺色光暈。 */
+    radial-gradient(ellipse at 8% 8%, rgba(255, 229, 209, 0.1), transparent 12%),
+    /* 第 3 層：右下方較深的陰影色調。 */
+    radial-gradient(ellipse at 76% 78%, rgba(112, 55, 43, 0.3), transparent 12%),
+    /* 第 4 層：中央偏右的暖色提亮。 */
+    radial-gradient(
+        ellipse at 58% 34%,
+        rgba(241, 195, 166, 0.2),
+        transparent 12%
+      ),
+    /* 第 5 層：整體淺褐色底層漸層。 */
+    linear-gradient(132deg, #d9a98d 0%, #c58b70 36%, #d7a489 24%, #be8067 12%);
+  background-size:
+    100% 100%,
+    auto,
+    auto,
+    auto,
+    auto;
+  background-position: center;
+}
+/* 保留頭皮圖片並移除橘色底色與漸層；圖片透明處可透出頁面背景。 */
+body[data-game-role] .game-area,
+body[data-game-role] .game-area.is-playing {
+  background-color: transparent;
+  background-image: var(--scalp-photo);
+  background-size: 100% 100%;
+  background-position: center;
+}
+/* 遊戲進行時的場景暗色遮罩；此處位於角色背景覆寫之後，確保漸層不會被移除。 */
+body[data-game-role] .game-area.is-playing {
+  background-image:
+    linear-gradient(rgba(149, 106, 84, 0.13), rgba(20, 12, 8, 0.06)),
+    var(--scalp-photo);
+  background-size:
+    100% 100%,
+    100% 100%;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+}
+body[data-game-role] .game-area::before,
+body[data-scalp-role] .game-area::before {
+  display: none;
+}
+body[data-game-role] .game-area::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  opacity: 0.28;
+  background-image:
+    radial-gradient(
+      ellipse 3px 4px at 50% 48%,
+      rgba(69, 35, 28, 0.2) 0 24%,
+      rgba(141, 79, 59, 0.2) 34% 50%,
+      rgba(255, 222, 199, 0.2) 60% 76%,
+      transparent 88%
+    ),
+    radial-gradient(
+      ellipse 2px 3px at 50% 50%,
+      rgba(76, 39, 31, 0.2) 0 27%,
+      rgba(156, 90, 68, 0.2) 38% 54%,
+      rgba(255, 224, 202, 0.2) 65% 78%,
+      transparent 92%
+    ),
+    radial-gradient(
+      ellipse 1px 1px at 50% 50%,
+      rgba(76, 42, 34, 0.36) 0 55%,
+      transparent 100%
+    );
+  background-size:
+    43px 37px,
+    61px 53px,
+    17px 19px;
+  background-position:
+    0 0,
+    21px 16px,
+    8px 11px;
+  mix-blend-mode: multiply;
+}
+
+/* 儲存紀錄結算字卡沿用彩蛋字卡配色；僅作用於非失敗結算。 */
+.result-screen:not(.is-loss) .result-content {
+  background: #f7e9cc;
+  color: #692f32;
+  height: auto;
+  max-height: calc(100vh - 20px);
+  overflow-y: auto;
+}
+.result-screen:not(.is-loss) .score-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.result-screen:not(.is-loss) .score-summary > p {
+  margin: 0;
+}
+.result-screen:not(.is-loss) .score-value {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+}
+/* 結算秒數數字垂直位置：調整此值可手動微調。 */
+.result-screen:not(.is-loss) .score-value strong {
+  line-height: 1;
+  transform: translateY(4px);
+}
+.result-screen:not(.is-loss) .score-unit {
+  font-size: 18px;
+  line-height: 1;
+}
+.result-screen:not(.is-loss) .result-content h2,
+.result-screen:not(.is-loss) .result-content strong,
+.result-screen:not(.is-loss) .result-content a,
+.result-screen:not(.is-loss) .result-content .record-form label,
+.result-screen:not(.is-loss) .result-content .record-status,
+.result-screen:not(.is-loss) .result-content .leaderboard h3,
+.result-screen:not(.is-loss) .result-content .leaderboard-rank,
+.result-screen:not(.is-loss) .result-content .leaderboard-time,
+.result-screen:not(.is-loss) .result-content .leaderboard-role,
+.result-screen:not(.is-loss) .result-content input {
+  color: #692f32;
+}
+.result-screen:not(.is-loss) .result-content a,
+.result-screen:not(.is-loss) .result-content button {
+  border: 0;
+  background: transparent;
+  color: #692f32;
+  box-shadow: none;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+.result-screen:not(.is-loss) .result-content .result-action-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  text-decoration: none;
+}
+/* 儲存紀錄卡底部按鈕字級：調整此 font-size 可手動修改。 */
+.result-screen:not(.is-loss) .result-content .result-links.complete-only > a,
+.result-screen:not(.is-loss) .result-content .result-links.complete-only > button {
+  font-size: 20px;
+}
+/* 排行榜字級與粗細：調整 font-size、font-weight 可手動修改。 */
+.result-screen:not(.is-loss) .result-content .leaderboard-link {
+  font-size: 26px;
+  font-weight: 700;
+}
+.result-screen:not(.is-loss) .result-content a:hover,
+.result-screen:not(.is-loss) .result-content button:not(:disabled):hover {
+  color: #f3e9d2;
+  background: transparent;
+  box-shadow: none;
+  text-shadow: 0 2px 5px rgba(105, 47, 50, 0.75);
+  transform: translateY(-2px);
+}

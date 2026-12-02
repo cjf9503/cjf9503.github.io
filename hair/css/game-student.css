@@ -1,0 +1,13 @@
+/* 大學生場景背景 */
+body {
+  --scene: url("../img/大學生背景.png");
+  --white-hair: #d2cfc7;
+  /* 對照 img/大學生.png 的棕色髮色；調整此色可修改本關黑髮。 */
+  --black-hair: #503620;
+  --black-hair-edge: #201812;
+}
+
+.grab-hand {
+  /* 翻轉手勢 180°，讓指尖朝上。 */
+  transform: translate(-50%, -50%) rotate(90deg);
+}

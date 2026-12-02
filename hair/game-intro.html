@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="./img/貓.png" />
+    <title>遊戲玩法說明｜拔頭髮</title>
+    <link rel="stylesheet" href="./css/game.css" />
+    <link rel="stylesheet" href="./css/game-intro.css" />
+    <link rel="stylesheet" href="./css/fonts.css" />
+  </head>
+  <body
+    data-background-music="./mp3/選角色音樂.mp3"
+    data-background-volume="0.3"
+  >
+    <main class="intro-page">
+      <a id="introBack" class="intro-back" href="./character.html"
+        >← 返回角色選擇</a
+      >
+      <header class="intro-header">
+        <p>HOW TO PLAY</p>
+        <h1 id="introTitle">遊戲玩法說明</h1>
+        <span id="introDifficulty"></span>
+      </header>
+      <p id="introDescription" class="intro-description"></p>
+      <section class="control-guide" aria-label="鍵盤操作方式">
+        <article class="control-card">
+          <img src="./img/搖桿.png" alt="搖桿方向示意圖" />
+          <h2>移動夾爪</h2>
+          <div class="keypad" aria-label="W A S D 控制方向">
+            <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>
+          </div>
+          <p>按住 W、A、S、D，分別向上、左、下、右移動。</p>
+        </article>
+        <article class="control-card">
+          <img src="./img/按鈕.png" alt="確認按鈕示意圖" />
+          <h2>夾取頭髮</h2>
+          <kbd class="space-key">S P A C E</kbd>
+          <p>將夾爪移到頭髮上，再按空白鍵夾取。</p>
+        </article>
+      </section>
+      <section class="play-guide">
+        <h2>遊玩方式</h2>
+        <p id="introGoal"></p>
+        <p id="introExtra" hidden></p>
+      </section>
+      <a id="introStart" class="intro-start" href="./game-worker.html?start=1"
+        >了解了，開始遊戲</a
+      >
+    </main>
+    <script src="./js/background-music.js"></script>
+    <script src="./js/game-intro.js"></script>
+  </body>
+</html>

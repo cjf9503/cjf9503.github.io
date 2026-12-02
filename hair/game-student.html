@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="./img/貓.png" />
+
+    <title>來吧來拔來吧</title>
+
+    <link rel="stylesheet" href="./css/game.css" />
+    <link rel="stylesheet" href="./css/game-student.css" />
+    <link rel="stylesheet" href="./css/fonts.css" />
+  </head>
+
+  <body data-game-role="student" data-background-music="./mp3/遊戲中.mp3" data-background-volume="0.3">
+    <div class="game-container">
+      <header class="game-header">
+        <a href="./character.html" class="back-button"> ← 返回角色選擇 </a>
+        <section class="game-info" aria-label="本局進度">
+          <div class="info-box"><span>白髮</span><strong id="score">0</strong><span>/ 5 根</span></div>
+          <div class="info-box"><span>目前耗時</span><strong id="timer">0</strong><span>秒</span></div>
+        </section>
+
+      </header>
+
+      <main class="game-layout">
+        <section class="play-panel">
+          <section class="game-area" id="gameArea" aria-label="拔白頭髮遊戲區">
+            <div class="game-message" id="gameMessage"><h2>準備好了嗎？</h2><p>按下開始遊戲後開始計時。</p><button id="startButton">開始遊戲</button></div>
+            <p class="game-feedback" id="gameFeedback" aria-live="polite"></p>
+          </section>
+          <section class="game-controls" aria-label="鍵盤操作提示" hidden><img id="joystickImage" src="./img/搖桿.png" alt="搖桿" /><img id="confirmImage" src="./img/按鈕.png" alt="確認按鈕" /></section>
+        </section>
+        <aside class="character-window">
+          <h2>本局角色</h2><img src="./img/大學生.png" alt="大學生角色" />
+        </aside>
+      </main>
+
+      <div class="result-screen" id="resultScreen">
+        <div class="result-content">
+          <h2 id="resultTitle">遊戲結束！</h2>
+
+          <div id="scoreSummary" class="complete-only score-summary">
+            <p>完成五根白髮，共耗時</p>
+            <div class="score-value">
+              <strong id="finalScore">0</strong>
+              <span class="score-unit">秒</span>
+            </div>
+            <p id="penaltyNote" hidden>（已計入黑髮懲罰）</p>
+          </div>
+
+          <form id="recordForm" class="record-form complete-only">
+            <label for="playerName">留下你的姓名</label>
+            <div class="record-entry"><input id="playerName" name="playerName" type="text" maxlength="20" autocomplete="nickname" required /><button type="submit" id="saveRecordButton">儲存紀錄</button></div>
+          </form>
+          <p id="recordStatus" class="record-status complete-only" aria-live="polite"></p>
+          <section id="leaderboard" class="leaderboard complete-only" hidden>
+            <h3>遊玩排行榜</h3>
+            <ol id="leaderboardList"></ol>
+          </section>
+
+          <a
+            class="complete-only result-action-link leaderboard-link"
+            href="./leaderboard.html"
+            >排行榜</a
+          >
+          <nav class="result-links complete-only" aria-label="更多頁面">
+            <button id="restartButton" class="complete-only" type="button">
+              再玩一次
+            </button>
+            <a class="home-button" href="./index.html">回首頁</a>
+            <a href="./character.html">重新選擇角色</a>
+          </nav>
+          <nav id="lossActions" class="result-links loss-actions" aria-label="失敗後選項" hidden>
+            <a class="home-button" href="./index.html">回首頁</a>
+            <button id="lossRestartButton" type="button">再玩一次</button>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <script src="./js/background-music.js"></script>
+    <script src="./js/game-core.js"></script>
+    <script src="./js/game-student.js"></script>
+  </body>
+</html>

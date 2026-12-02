@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="./img/貓.png" />
+    <title>或許...你該摸摸小貓</title>
+    <link rel="stylesheet" href="./css/game.css" />
+    <link rel="stylesheet" href="./css/game-cat.css" />
+    <link rel="stylesheet" href="./css/fonts.css" />
+  </head>
+  <body data-game-role="cat" data-scalp-role="cat" data-background-music="./mp3/貓.mp3" data-background-volume="0.3">
+    <div class="game-container">
+      <header class="game-header">
+        <a href="./index.html" class="back-button">← 返回首頁</a>
+        <section class="game-info" aria-label="本局進度">
+          <div class="info-box"><span>白毛</span><strong id="score">0</strong><span>/ <b id="scoreTarget">162</b> 根</span></div>
+          <div class="info-box"><span>目前耗時</span><strong id="timer">0</strong><span>秒</span></div>
+        </section>
+      </header>
+
+      <main class="game-layout">
+        <section class="play-panel">
+          <section class="game-area" id="gameArea" aria-label="貓咪拔白頭髮遊戲區">
+            <div class="game-message" id="gameMessage"><h2>貓咪彩蛋關卡</h2><p>按下開始遊戲後開始計時。</p><button id="startButton">開始遊戲</button></div>
+            <p class="game-feedback" id="gameFeedback" aria-live="polite"></p>
+          </section>
+          <section class="game-controls" aria-label="鍵盤操作提示" hidden><img id="joystickImage" src="./img/搖桿.png" alt="搖桿" /><img id="confirmImage" src="./img/按鈕.png" alt="確認按鈕" /></section>
+        </section>
+        <aside class="character-window">
+          <h2>本局角色</h2><img src="./img/貓.png" alt="貓咪角色" />
+        </aside>
+        <img id="petHand" class="pet-hand" src="./img/摸貓手.png" alt="" aria-hidden="true" hidden />
+      </main>
+      <section id="petWinScreen" class="pet-win" hidden aria-live="assertive">
+        <div class="pet-win-content"><h2>彩蛋關卡通關！</h2><p>你成功陪伴了貓咪。</p><nav class="result-links" aria-label="更多頁面"><a href="./leaderboard.html">排行榜</a><a class="home-button" href="./index.html">回首頁</a><a href="./gallery.html">遊戲圖片</a></nav></div>
+      </section>
+      <div class="result-screen" id="resultScreen">
+        <div class="result-content">
+          <h2 id="resultTitle">遊戲結束！</h2>
+          <p>未能在時限內完成貓咪挑戰。</p>
+          <nav id="lossActions" class="result-links loss-actions" aria-label="失敗後選項" hidden>
+            <a class="home-button" href="./index.html">回首頁</a>
+            <button id="lossRestartButton" type="button">再玩一次</button>
+          </nav>
+        </div>
+      </div>
+    </div>
+    <script src="./js/background-music.js"></script>
+    <script src="./js/game-core.js"></script>
+    <script src="./js/game-cat.js"></script>
+  </body>
+</html>
