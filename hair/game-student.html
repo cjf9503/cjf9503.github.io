@@ -37,44 +37,46 @@
       </main>
 
       <div class="result-screen" id="resultScreen">
-        <div class="result-content">
-          <h2 id="resultTitle">遊戲結束！</h2>
+        <div class="result-content-frame">
+          <div class="result-content">
+            <h2 id="resultTitle">遊戲結束！</h2>
 
-          <div id="scoreSummary" class="complete-only score-summary">
-            <p>完成五根白髮，共耗時</p>
-            <div class="score-value">
-              <strong id="finalScore">0</strong>
-              <span class="score-unit">秒</span>
+            <div id="scoreSummary" class="complete-only score-summary">
+              <p>完成五根白髮，共耗時</p>
+              <div class="score-value">
+                <strong id="finalScore">0</strong>
+                <span class="score-unit">秒</span>
+              </div>
+              <p id="penaltyNote" hidden>（已計入黑髮懲罰）</p>
             </div>
-            <p id="penaltyNote" hidden>（已計入黑髮懲罰）</p>
+
+            <form id="recordForm" class="record-form complete-only">
+              <label for="playerName">留下你的姓名</label>
+              <div class="record-entry"><input id="playerName" name="playerName" type="text" maxlength="20" autocomplete="nickname" required /><button type="submit" id="saveRecordButton">儲存紀錄</button></div>
+            </form>
+            <p id="recordStatus" class="record-status complete-only" aria-live="polite"></p>
+            <section id="leaderboard" class="leaderboard complete-only" hidden>
+              <h3>遊玩排行榜</h3>
+              <ol id="leaderboardList"></ol>
+            </section>
+
+            <a
+              class="complete-only result-action-link leaderboard-link"
+              href="./leaderboard.html"
+              >排行榜</a
+            >
+            <nav class="result-links complete-only" aria-label="更多頁面">
+              <button id="restartButton" class="complete-only" type="button">
+                再玩一次
+              </button>
+              <a class="home-button" href="./index.html">回首頁</a>
+              <a href="./character.html">重新選擇角色</a>
+            </nav>
+            <nav id="lossActions" class="result-links loss-actions" aria-label="失敗後選項" hidden>
+              <a class="home-button" href="./index.html">回首頁</a>
+              <button id="lossRestartButton" type="button">再玩一次</button>
+            </nav>
           </div>
-
-          <form id="recordForm" class="record-form complete-only">
-            <label for="playerName">留下你的姓名</label>
-            <div class="record-entry"><input id="playerName" name="playerName" type="text" maxlength="20" autocomplete="nickname" required /><button type="submit" id="saveRecordButton">儲存紀錄</button></div>
-          </form>
-          <p id="recordStatus" class="record-status complete-only" aria-live="polite"></p>
-          <section id="leaderboard" class="leaderboard complete-only" hidden>
-            <h3>遊玩排行榜</h3>
-            <ol id="leaderboardList"></ol>
-          </section>
-
-          <a
-            class="complete-only result-action-link leaderboard-link"
-            href="./leaderboard.html"
-            >排行榜</a
-          >
-          <nav class="result-links complete-only" aria-label="更多頁面">
-            <button id="restartButton" class="complete-only" type="button">
-              再玩一次
-            </button>
-            <a class="home-button" href="./index.html">回首頁</a>
-            <a href="./character.html">重新選擇角色</a>
-          </nav>
-          <nav id="lossActions" class="result-links loss-actions" aria-label="失敗後選項" hidden>
-            <a class="home-button" href="./index.html">回首頁</a>
-            <button id="lossRestartButton" type="button">再玩一次</button>
-          </nav>
         </div>
       </div>
     </div>

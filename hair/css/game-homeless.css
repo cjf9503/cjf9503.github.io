@@ -1,6 +1,6 @@
 /* 流浪漢場景背景 */
 body {
-  --scene: url("../img/流浪漢背景.png");
+  --scene: url("../img/game-background.PNG");
   --white-hair: #eee9dc;
   /* 對照 img/流浪漢.png 的灰髮色；調整此色可修改本關黑髮。 */
   --black-hair: #acacac;

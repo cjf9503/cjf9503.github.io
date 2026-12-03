@@ -1,2 +1,5 @@
 /* 上班族場景背景 */
-body { --scene: url("../img/上班族背景.png"); --white-hair: #f7f3e7; }
+body {
+  --scene: url("../img/game-background.PNG");
+  --white-hair: #f7f3e7;
+}

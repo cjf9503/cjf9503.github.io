@@ -1,6 +1,6 @@
 /* 貓咪彩蛋專屬場景 */
 body {
-  --scene: url("../img/貓背景.png");
+  --scene: url("../img/game-background.PNG");
   --white-hair: #ba8b5e;
 }
 /* 貓毛垂直位置由 ../js/game-cat.js 的 hairRootYRatio 控制。 */
@@ -47,15 +47,25 @@ body[data-game-role="cat"]:has(.game-layout.is-playing) .game-header .info-box {
   background: rgba(15, 10, 7, 0);
 }
 .pet-win-content {
+  position: relative;
+  isolation: isolate;
   display: grid;
   justify-items: center;
   gap: 16px;
   width: min(100%, 480px);
   padding: 36px 24px;
-  border: 4px double var(--gold);
-  background: #f7e9cc;
+  border: none;
+  background: transparent;
   color: #692f32;
   text-align: center;
+}
+.pet-win-content::before {
+  position: absolute;
+  z-index: -1;
+  inset: clamp(-24px, -2vw, -8px);
+  background: url("../img/pass.PNG") center / 100% 100% no-repeat;
+  content: "";
+  pointer-events: none;
 }
 .pet-win-content h2 {
   margin: 0;
@@ -86,7 +96,7 @@ body[data-game-role="cat"]:has(.game-layout.is-playing) .game-header .info-box {
 .pet-win-content .result-links a:hover,
 .pet-win-content .home-button:hover {
   color: #fff4d9;
-  background: #ead7ae;
+  background: transparent;
   transform: translateY(-2px);
 }
 .pet-win-content .result-links {
@@ -94,7 +104,6 @@ body[data-game-role="cat"]:has(.game-layout.is-playing) .game-header .info-box {
 }
 /* 彩蛋失敗字卡沿用同一組底色與字色，避免兩種結束畫面不一致。 */
 .result-screen.is-loss .result-content {
-  background: #e8d8b5;
   color: #692f32;
 }
 .result-screen.is-loss .result-content h2,
