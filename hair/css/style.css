@@ -7,6 +7,8 @@
   --wine: #692f32;
   --gold: #ad8747;
   --line: rgba(91, 62, 34, 0.7);
+  /* 首頁其他元素浮現時間：調整此值即可修改淡入時長。 */
+  --home-intro-reveal-duration: 2.5s;
 }
 
 * {
@@ -163,6 +165,31 @@ body {
   transform: translate(0, 0) rotate(0);
   transition: transform 0.36s cubic-bezier(0.16, 0.72, 0.3, 1);
 }
+.home-intro-pending .game-title h1 .title-character {
+  opacity: 0;
+  animation: home-title-character-appear 40ms linear forwards;
+  animation-delay: var(--type-delay);
+}
+.home-intro-pending .game-title p,
+.home-intro-pending .home-decoration,
+.home-intro-pending .start-button,
+.home-intro-pending .home-secondary-actions,
+.home-intro-pending .easter-egg-button {
+  opacity: 0;
+  visibility: hidden;
+}
+.game-title p,
+.home-decoration,
+.start-button,
+.home-secondary-actions,
+.easter-egg-button {
+  transition: opacity var(--home-intro-reveal-duration) ease;
+}
+@keyframes home-title-character-appear {
+  to {
+    opacity: 1;
+  }
+}
 .game-title .is-scattered .title-character {
   transform: translate(var(--scatter-x), var(--scatter-y))
     rotate(var(--scatter-rotate));
@@ -195,7 +222,10 @@ body {
   font-size: 22px;
   letter-spacing: 5px;
   box-shadow: none;
-  transition: 0.25s ease;
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease,
+    opacity var(--home-intro-reveal-duration) ease;
 }
 .start-button:hover {
   color: #fff4d9;
