@@ -16,7 +16,7 @@ startHairGame({
   whiteHairOpacity: 0.76,
   characterName: "大學生角色",
   baseImage: "./img/大學生.png",
-  wrongImage: "./img/大學生拔錯毛.PNG",
-  correctImage: "./img/大學生拔對毛.png",
+  wrongImage: "./img/student_wrong.png",
+  correctImage: "./img/student_right.png",
   wrongHairAudio: "./mp3/痛一.mp3",
 });

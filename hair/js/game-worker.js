@@ -13,7 +13,7 @@ startHairGame({
   whiteHairOpacity: 1,
   characterName: "上班族角色",
   baseImage: "./img/上班族.png",
-  wrongImage: "./img/上班族拔錯毛.PNG",
-  correctImage: "./img/上班族拔對毛.png",
+  wrongImage: "./img/worker_wrong.png",
+  correctImage: "./img/worker_right.png",
   wrongHairAudio: "./mp3/痛二.mp3",
 });

@@ -18,7 +18,7 @@ startHairGame({
   whiteHairOpacity: 0.88,
   characterName: "流浪漢角色",
   baseImage: "./img/流浪漢.png",
-  wrongImage: "./img/流浪漢拔錯毛.PNG",
-  correctImage: "./img/流浪漢拔對毛.png",
+  wrongImage: "./img/homeless_wrong.png",
+  correctImage: "./img/homeless_right.png",
   wrongHairAudio: "./mp3/痛二.mp3",
 });
