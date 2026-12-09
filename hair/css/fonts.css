@@ -1,0 +1,11 @@
+@font-face {
+  font-family: "Fraktur";
+  src: url("../Fraktur.ttf") format("truetype");
+  font-style: normal;
+  font-weight: normal;
+  unicode-range: U+0000-024F;
+}
+
+body {
+  font-family: "Fraktur", "QIJIC", "康熙字典體", "Kangxi Dictionary", "Noto Serif TC", serif;
+}

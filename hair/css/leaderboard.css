@@ -1,0 +1,168 @@
+:root {
+  --paper: #f3e9d2;
+  --ink: #302419;
+  --wine: #692f32;
+  --gold: #ad8747;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  min-height: 100%;
+  background: #33251c;
+}
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 26px;
+  color: var(--ink);
+  font-family:
+    "QIJIC", "康熙字典體", "Kangxi Dictionary", "Noto Serif TC", serif;
+  /* 背景暗色遮罩：調整漸層透明度可控制背景明暗。 */
+  background:
+    linear-gradient(rgba(33, 22, 15, 0), rgba(33, 22, 15, 0)),
+    url("../img/Background.png") center / cover fixed;
+}
+.leaderboard-page {
+  width: min(1000px, 100%);
+  margin: 0 auto;
+  padding: 24px clamp(16px, 4vw, 48px) 100px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.leaderboard-header {
+  position: relative;
+  padding: 8px 0 0;
+  text-align: center;
+}
+.leaderboard-header h1 {
+  margin: 0 0 8px;
+  color: var(--wine);
+  font-size: clamp(30px, 5vw, 48px);
+  letter-spacing: 0.16em;
+}
+.leaderboard-header p {
+  margin: 0;
+  color: var(--gold);
+}
+.leaderboard-decoration {
+  display: block;
+  width: min(104%, 1000px);
+  height: auto;
+  /* 標題與裝飾圖間距：調整 margin-top。 */
+  margin: -20px auto 0;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 13px;
+  border: 0;
+  color: var(--wine);
+  text-decoration: none;
+  background: transparent;
+}
+.back-link:hover {
+  background: transparent;
+}
+.leaderboard-header .back-link {
+  position: fixed;
+  top: 60px;
+  left: 140px;
+  font-size: 18px;
+}
+.leaderboard-roles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+  padding-top: 20px;
+}
+.role-ranking {
+  padding: 18px 20px;
+  border: 1px solid rgba(173, 135, 71, 0.7);
+  background: rgba(243, 233, 210, 0.06);
+}
+.role-ranking h2 {
+  margin: 0 0 12px;
+  color: var(--wine);
+  font-size: 23px;
+  letter-spacing: 0.14em;
+}
+.ranking-status {
+  margin: 0;
+  color: var(--ink);
+}
+.ranking-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ranking-list li {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid rgba(173, 135, 71, 0);
+  background: rgba(243, 233, 210, 0.06);
+}
+.ranking-rank,
+.ranking-time {
+  color: var(--wine);
+}
+.ranking-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.leaderboard-page footer {
+  position: fixed;
+  bottom: 8vh;
+  left: 50%;
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+@media (max-width: 800px) {
+  .leaderboard-roles {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 768px) {
+  .leaderboard-header .back-link {
+    top: 15px;
+    left: 15px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+  .leaderboard-page {
+    padding: 18px 12px 100px;
+  }
+  .leaderboard-header {
+    padding: 54px 0 0;
+  }
+  .leaderboard-header p {
+    font-size: 13px;
+  }
+  .role-ranking {
+    padding: 14px 10px;
+  }
+  .role-ranking h2 {
+    font-size: 20px;
+  }
+  .ranking-list li {
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+    gap: 6px;
+    padding: 8px;
+  }
+}
